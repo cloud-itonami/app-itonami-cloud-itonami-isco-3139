@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3139" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-313-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.processcontroltechniciancoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3139" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3139" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO-3139 Process Control Technician Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for back-office coordination of process control technician operations including telemetry monitoring, maintenance scheduling, and anomalous-condition flagging under a governor-gated actor mod" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/process-control-technician-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3139 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3139: cloud-itonami-isco-3139" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3139ToRepositoryAnchor",
+    "fromObject": "Isco3139SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3139ToCanonicalParent",
+    "fromObject": "Isco3139SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3139-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TelemetryReading": "readingId",
-  "MaintenanceTask": "taskId",
-  "AnomalousConditionFlag": "flagId",
-  "ProcessControlTechnician": "technicianId",
-  "GovernorPolicy": "policyId",
-  "AuditLedgerEntry": "entryId"
+  "Isco3139SchemeEntry": "schemeEntryId",
+  "Isco3139ConceptNode": "conceptNodeId",
+  "Isco3139CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3139Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "flag-anomalous-condition": {
-    "objectType": "AnomalousConditionFlag",
-    "primaryKey": "flagId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3139SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "acknowledge-anomaly-flag": {
-    "objectType": "AnomalousConditionFlag",
-    "primaryKey": "flagId"
+  "register-concept-node": {
+    "objectType": "Isco3139ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "schedule-maintenance-task": {
-    "objectType": "MaintenanceTask",
-    "primaryKey": "taskId"
-  },
-  "complete-maintenance-task": {
-    "objectType": "MaintenanceTask",
-    "primaryKey": "taskId"
-  },
-  "record-telemetry-reading": {
-    "objectType": "TelemetryReading",
-    "primaryKey": "readingId"
-  },
-  "activate-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "policyId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3139CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
