@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AnomalousConditionFlag } from './AnomalousConditionFlag.js';
-import type { MaintenanceTask } from './MaintenanceTask.js';
+import type { Isco3139SchemeEntry } from './Isco3139SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TelemetryReading {
+export namespace Isco3139Receipt {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAnomalous'
-    | 'measuredValue'
-    | 'readingId'
-    | 'sensorTag'
-    | 'taskId'
-    | 'unitOfMeasure'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly linkedTask: $SingleLinkAccessor<MaintenanceTask>;
-    readonly triggeredFlags: AnomalousConditionFlag.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3139SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +70,39 @@ export namespace TelemetryReading {
     /**
      *   property status: active
      *
-     *   display name: 'IsAnomalous'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAnomalous: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'ReceiptId'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly readingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorTag'
+     *   display name: 'RootCid'
      */
-    readonly sensorTag: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'StorageBackend'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace TelemetryReading {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TelemetryReading, TelemetryReading.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3139Receipt, Isco3139Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelemetryReading.Props = keyof TelemetryReading.Props,
-  > = $Osdk.Instance<TelemetryReading, OPTIONS, K>;
+    K extends keyof Isco3139Receipt.Props = keyof Isco3139Receipt.Props,
+  > = $Osdk.Instance<Isco3139Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelemetryReading.Props = keyof TelemetryReading.Props,
+    K extends keyof Isco3139Receipt.Props = keyof Isco3139Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TelemetryReading extends $ObjectTypeDefinition {
+export interface Isco3139Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TelemetryReading';
-  primaryKeyApiName: 'readingId';
+  apiName: 'Isco3139Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TelemetryReading.ObjectSet;
-    props: TelemetryReading.Props;
-    linksType: TelemetryReading.Links;
-    strictProps: TelemetryReading.StrictProps;
-    requiredProps: 'readingId';
-    apiName: 'TelemetryReading';
-    description: 'A single sensor or process measurement captured by the monitoring robot during routine operational logging.';
-    displayName: 'Telemetry Reading';
+    objectSet: Isco3139Receipt.ObjectSet;
+    props: Isco3139Receipt.Props;
+    linksType: Isco3139Receipt.Links;
+    strictProps: Isco3139Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3139Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3139.';
+    displayName: 'ISCO-3139 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface TelemetryReading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedTask: $ObjectMetadata.Link<MaintenanceTask, false>;
-      triggeredFlags: $ObjectMetadata.Link<AnomalousConditionFlag, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3139SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'readingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +205,39 @@ export interface TelemetryReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAnomalous'
+       *   display name: 'OntologyVerificationState'
        */
-      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'ReceiptId'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      readingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorTag'
+       *   display name: 'RootCid'
        */
-      sensorTag: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'SchemeEntryId'
        */
-      taskId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'StorageBackend'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface TelemetryReading extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TelemetryReading';
+    rid: 'ri.Isco3139Receipt';
     status: 'ACTIVE';
-    titleProperty: 'readingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TelemetryReading = {
+export const Isco3139Receipt = {
   type: 'object',
-  apiName: 'TelemetryReading',
+  apiName: 'Isco3139Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'readingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TelemetryReading',
+    rid: 'ri.Isco3139Receipt',
   },
-} satisfies TelemetryReading & { internalDoNotUseMetadata: { rid: string } } as TelemetryReading;
+} satisfies Isco3139Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3139Receipt;

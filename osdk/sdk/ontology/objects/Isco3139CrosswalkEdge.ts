@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessControlTechnician } from './ProcessControlTechnician.js';
-import type { TelemetryReading } from './TelemetryReading.js';
+import type { Isco3139ConceptNode } from './Isco3139ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaintenanceTask {
+export namespace Isco3139CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'priority'
-    | 'scheduledDate'
-    | 'taskId'
-    | 'taskTitle'
-    | 'technicianId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedTechnician: $SingleLinkAccessor<ProcessControlTechnician>;
-    readonly linkedReadings: TelemetryReading.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3139ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace MaintenanceTask {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly taskId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskTitle'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly taskTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TechnicianId'
-     */
-    readonly technicianId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace MaintenanceTask {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaintenanceTask, MaintenanceTask.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3139CrosswalkEdge, Isco3139CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceTask.Props = keyof MaintenanceTask.Props,
-  > = $Osdk.Instance<MaintenanceTask, OPTIONS, K>;
+    K extends keyof Isco3139CrosswalkEdge.Props = keyof Isco3139CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3139CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceTask.Props = keyof MaintenanceTask.Props,
+    K extends keyof Isco3139CrosswalkEdge.Props = keyof Isco3139CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaintenanceTask extends $ObjectTypeDefinition {
+export interface Isco3139CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaintenanceTask';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isco3139CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaintenanceTask.ObjectSet;
-    props: MaintenanceTask.Props;
-    linksType: MaintenanceTask.Links;
-    strictProps: MaintenanceTask.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'MaintenanceTask';
-    description: "A scheduled or ad-hoc maintenance activity tracked for a process control technician's coordination workflow.";
-    displayName: 'Maintenance Task';
+    objectSet: Isco3139CrosswalkEdge.ObjectSet;
+    props: Isco3139CrosswalkEdge.Props;
+    linksType: Isco3139CrosswalkEdge.Links;
+    strictProps: Isco3139CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3139CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3139 concepts to external registries.';
+    displayName: 'ISCO-3139 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface MaintenanceTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTechnician: $ObjectMetadata.Link<ProcessControlTechnician, false>;
-      linkedReadings: $ObjectMetadata.Link<TelemetryReading, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3139ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface MaintenanceTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'MappingRelation'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'TargetConceptCode'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskTitle'
+       *   display name: 'TargetSchemeCode'
        */
-      taskTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TechnicianId'
-       */
-      technicianId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface MaintenanceTask extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MaintenanceTask';
+    rid: 'ri.Isco3139CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaintenanceTask = {
+export const Isco3139CrosswalkEdge = {
   type: 'object',
-  apiName: 'MaintenanceTask',
+  apiName: 'Isco3139CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaintenanceTask',
+    rid: 'ri.Isco3139CrosswalkEdge',
   },
-} satisfies MaintenanceTask & { internalDoNotUseMetadata: { rid: string } } as MaintenanceTask;
+} satisfies Isco3139CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3139CrosswalkEdge;

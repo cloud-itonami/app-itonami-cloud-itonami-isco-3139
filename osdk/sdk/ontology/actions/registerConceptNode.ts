@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordTelemetryReading {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,40 +59,34 @@ export namespace recordTelemetryReading {
       nullable: false;
       type: 'string';
     };
-    isAnomalous: {
-      displayName: 'IsAnomalous';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    measuredValue: {
-      displayName: 'MeasuredValue';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
-    readingId: {
-      displayName: 'ReadingId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sensorTag: {
-      displayName: 'SensorTag';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    taskId: {
-      displayName: 'TaskId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    unitOfMeasure: {
-      displayName: 'UnitOfMeasure';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,16 @@ export namespace recordTelemetryReading {
   };
 
   /**
-   * Ingests a new sensor measurement from the monitoring robot into the operational logging stream.
+   * Deterministically register a ISCO-3139 concept node from the official codebook.
    */
   export interface Params {
-    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace recordTelemetryReading {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAnomalous?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly measuredValue: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly readingId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sensorTag: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly taskId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace recordTelemetryReading {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a new sensor measurement from the monitoring robot into the operational logging stream.
+     * Deterministically register a ISCO-3139 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordTelemetryReading.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordTelemetryReading.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Ingests a new sensor measurement from the monitoring robot into the operational logging stream.
+ * Deterministically register a ISCO-3139 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAnomalous]
- * @param {ActionParam.PrimitiveType<"double">} measuredValue
- * @param {ActionParam.PrimitiveType<"string">} readingId
- * @param {ActionParam.PrimitiveType<"string">} sensorTag
- * @param {ActionParam.PrimitiveType<"string">} [taskId]
- * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordTelemetryReading extends ActionDefinition<recordTelemetryReading.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordTelemetryReading';
-    description: 'Ingests a new sensor measurement from the monitoring robot into the operational logging stream.';
-    displayName: 'Record Telemetry Reading';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-3139 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      TelemetryReading: {
+      Isco3139ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordTelemetryReading.ParamsDefinition;
-    rid: 'ri.action.record-telemetry-reading';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-telemetry-reading';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: recordTelemetryReading.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'recordTelemetryReading';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'record-telemetry-reading';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordTelemetryReading: recordTelemetryReading = {
-  apiName: 'recordTelemetryReading',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'record-telemetry-reading',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
